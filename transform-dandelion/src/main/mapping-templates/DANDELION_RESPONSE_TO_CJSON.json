@@ -1,0 +1,15 @@
+{
+  "templateKey"   : "DANDELION_RESPONSE_TO_CJSON",
+  "mapperPackage" : "com.example.volante.dandelion.mapper",
+  "sourceClass"   : "com.example.volante.dandelion.dto.dandelion.DandelionApiResponse",
+  "targetClass"   : "com.example.volante.dandelion.dto.cjson.CjsonPayoutRequest",
+  "mappings": [
+    { "source": "Response.SCOrderNo",        "target": "paymentData.txInf[0].instrId" },
+    { "source": "Response.PCOrderNo",        "target": "paymentData.txInf[0].endToEndId" },
+    { "source": "Response.PIN",              "target": "paymentData.txInf[0].uetr" },
+    { "source": "Response.ProcessDate",      "target": "paymentData.txInf[0].prcsngDt" },
+    { "source": "Response.ProcessTime",      "target": "paymentData.txInf[0].eventDtTm" },
+    { "source": "Response.NotificationCode", "target": "paymentData.txInf[0].pymtRef" },
+    { "source": "Response.NotificationDesc", "target": "paymentData.txInf[0].eventDescription" }
+  ]
+}

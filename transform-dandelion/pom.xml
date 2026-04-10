@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.example</groupId>
+    <artifactId>volante-parent</artifactId>
+    <version>1.0.0</version>
+  </parent>
+
+  <artifactId>transform-dandelion</artifactId>
+  <packaging>jar</packaging>
+  <name>transform-dandelion</name>
+  <description>
+    Dandelion vendor integration -- consumes transform-engine lib.
+    Provides DTOs, generated mappers, and a direct Java service for Dandelion transformations.
+    No embedded web server -- pure service library, call DandelionTransformationService directly.
+  </description>
+
+  <dependencies>
+    <!-- Volante engine library -->
+    <dependency>
+      <groupId>com.example</groupId>
+      <artifactId>transform-engine</artifactId>
+    </dependency>
+
+    <!-- Spring Boot core (no embedded Tomcat, not a web app) -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter</artifactId>
+    </dependency>
+
+    <!-- Jackson ObjectMapper bean (needed by TemplateMapper) -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-json</artifactId>
+    </dependency>
+
+    <!-- Lombok -->
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <version>${lombok.version}</version>
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!--
+        Step 1 (generate-sources phase): run CartridgeMapperCodeGenerator from the
+        already-compiled volante-engine JAR.  It reads JSON templates from
+        src/main/mapping-templates/ and writes Java source files to
+        target/generated-sources/volante/.
+      -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.1.0</version>
+        <executions>
+          <execution>
+            <id>generate-mappers</id>
+            <phase>generate-sources</phase>
+            <goals><goal>java</goal></goals>
+            <configuration>
+              <mainClass>com.example.volante.CartridgeMapperCodeGenerator</mainClass>
+              <classpathScope>compile</classpathScope>
+              <arguments>
+                <argument>${project.basedir}/src/main/mapping-templates</argument>
+                <argument>${project.build.directory}/generated-sources/volante</argument>
+              </arguments>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!--
+        Step 2: tell the compiler that target/generated-sources/volante/ is a
+        source root so the generated mapper classes are compiled together with
+        the rest of the module.
+      -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>build-helper-maven-plugin</artifactId>
+        <version>3.4.0</version>
+        <executions>
+          <execution>
+            <id>add-generated-sources</id>
+            <phase>generate-sources</phase>
+            <goals><goal>add-source</goal></goals>
+            <configuration>
+              <sources>
+                <source>${project.build.directory}/generated-sources/volante</source>
+              </sources>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>

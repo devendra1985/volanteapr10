@@ -1,0 +1,67 @@
+{
+  "templateKey"   : "DANDELION_CJSON_TO_API",
+  "mapperPackage" : "com.example.volante.dandelion.mapper",
+  "sourceClass"   : "com.example.volante.dandelion.dto.cjson.CjsonPayoutRequest",
+  "targetClass"   : "com.example.volante.dandelion.dto.dandelion.DandelionPayoutRequest",
+  "mappings": [
+    { "source": "paymentData.txInf[0].productId",              "target": "ProductID" },
+
+    { "source": "paymentData.txInf[0].valDt",                  "target": "Transaction.OrderDate" },
+    { "source": "paymentData.txInf[0].orderTime",              "target": "Transaction.OrderTime" },
+    { "source": "paymentData.txInf[0].instrId",                "target": "Transaction.OrderNo" },
+    { "source": "paymentData.txInf[0].cdtrAgtPstlAdrCtry",     "target": "Transaction.CountryFrom" },
+    { "source": "paymentData.txInf[0].dbtrPstlAdrCtry",        "target": "Transaction.CountryTo" },
+    { "source": "paymentData.txInf[0].deliveryMethod",         "target": "Transaction.DeliveryMethod" },
+    { "source": "paymentData.txInf[0].transferReasonID",       "target": "Transaction.TransferReasonID" },
+
+    { "source": "paymentData.txInf[0].pymtAmtCcy",             "target": "Quotation.PaymentCurrency" },
+    { "source": "paymentData.txInf[0].pymtAmt",                "target": "Quotation.PaymentAmount" },
+    { "source": "paymentData.txInf[0].pymtAmtCcy",             "target": "Quotation.BeneCurrency" },
+    { "source": "paymentData.txInf[0].pymtAmt",                "target": "Quotation.BeneAmount" },
+
+    { "source": "paymentData.txInf[0].custTypeID",             "target": "Customer.RiaInformation.CustTypeID" },
+    { "source": "paymentData.txInf[0].custPaymentMethod",      "target": "Customer.RiaInformation.CustPaymentMethod" },
+    { "source": "paymentData.txInf[0].agentCustID",            "target": "Customer.RiaInformation.AgentCustID" },
+    { "source": "paymentData.txInf[0].dbtrNm",                 "target": "Customer.EntityInformation.CustEntityName" },
+    { "source": "paymentData.txInf[0].dbtrPstlAdrCtry",        "target": "Customer.Residence.CustCountryofResidence" },
+    { "source": "paymentData.txInf[0].dbtrCrctMobNb",          "target": "Customer.ContactDetails.CustCellCountryCode" },
+    { "source": "paymentData.txInf[0].dbtrCrctMobNb",          "target": "Customer.ContactDetails.CustCellNo" },
+    { "source": "paymentData.txInf[0].dbtrPstlAdrAdrLine1",    "target": "Customer.PostalAddress.CustAddress1" },
+    { "source": "paymentData.txInf[0].dbtrPstlAdrCtrySubDvsn", "target": "Customer.PostalAddress.CustState" },
+
+    { "source": "paymentData.txInf[0].beneTypeID",             "target": "Beneficiary.RiaInformation.BeneTypeID" },
+    { "source": "paymentData.txInf[0].cdtrPrvtIdBirthDt",      "target": "Beneficiary.PersonalInformation.BeneDateofBirth" },
+    { "source": "paymentData.txInf[0].cdtrPrvtIdCtryOfBirth",  "target": "Beneficiary.PersonalInformation.BeneCountryofBirth" },
+    { "source": "paymentData.txInf[0].cdtrNm",                 "target": "Beneficiary.EntityInformation.BeneEntityName" },
+    {
+      "source"       : "paymentData.txInf[0].cdtrOrgIdBic",
+      "target"       : "Beneficiary.IdentityDocument.BeneIDNo",
+      "transform"    : "firstNonBlank",
+      "transformArgs": [
+        "paymentData.txInf[0].cdtrOrgIdBic",
+        "paymentData.txInf[0].cdtrOrgIdLei",
+        "paymentData.txInf[0].cdtrOrgIdOthrId"
+      ]
+    },
+    { "source": "paymentData.txInf[0].cdtrPstlAdrCtry",        "target": "Beneficiary.Residence.BeneCountry" },
+    { "source": "paymentData.txInf[0].cdtrCtctMobNb",          "target": "Beneficiary.ContactDetails.BeneCellNo" },
+    { "source": "paymentData.txInf[0].cdtrAcctOthrId",         "target": "Beneficiary.BankAccount.AccountNo" },
+    { "source": "paymentData.txInf[0].bankRoutingCode",         "target": "Beneficiary.BankAccount.BankRoutingCode" },
+    { "source": "paymentData.txInf[0].cdtrAgtBic",             "target": "Beneficiary.BankAccount.BIC_SWIFT" },
+    { "source": "paymentData.txInf[0].cdtrAcctIban",           "target": "Beneficiary.BankAccount.IBAN" },
+    { "source": "paymentData.txInf[0].unitaryType",            "target": "Beneficiary.BankAccount.UnitaryType" },
+    { "source": "paymentData.txInf[0].cdtrPstlAdrAdrLine1",    "target": "Beneficiary.PostalAddress.BeneAddress1" },
+    { "source": "paymentData.txInf[0].cdtrPstlAdrCtrySubDvsn", "target": "Beneficiary.PostalAddress.BeneState" },
+
+    { "source": "paymentData.txInf[0].bankDepositBankID",      "target": "PayoutPartner.BankDeposit.BankID" },
+
+    { "source": "paymentData.txInf[0].dbtrAgtLei",             "target": "DebtorAgent.LEI" },
+    { "source": "paymentData.txInf[0].dbtrAgtPstlAdrAdrLine1", "target": "DebtorAgent.PostalAddress.Address1" },
+    { "source": "paymentData.txInf[0].dbtrAgtPstlAdrPstCd",    "target": "DebtorAgent.PostalAddress.PostCode" },
+    { "source": "paymentData.txInf[0].dbtrAgtPstlAdrTwnNm",    "target": "DebtorAgent.PostalAddress.TownName" },
+    { "source": "paymentData.txInf[0].dbtrAgtPstlAdrCtrySubDvsn", "target": "DebtorAgent.PostalAddress.State" },
+    { "source": "paymentData.txInf[0].dbtrAgtPstlAdrCtry",     "target": "DebtorAgent.PostalAddress.Country" },
+
+    { "source": "paymentData.txInf[0].dbtrAgtBic",             "target": "SendingPartner.BIC" }
+  ]
+}
